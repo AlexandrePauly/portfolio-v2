@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link href="css/styles.css" rel="stylesheet"> <!-- Feuille de style générale et partie responsive -->
+    <link href="css/features.css" rel="stylesheet"> <!-- Feuille de style pour certaines fonctionnalités : popup, toast, menu burger, etc. -->
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"/>
+
+    <!-- JavaScript -->
+    <script type="text/javascript" src="js/scripts.js"></script> <!-- Fonctions diverses -->
+    <script type="text/javascript" src="js/popup.js"></script> <!-- Fonctions pour gérer les popups -->
+    <script type="text/javascript" src="js/about-menu.js" defer></script> <!-- Fonctions pour gérer le menu du about -->
+    <script type="text/javascript" src="js/scroll.js" defer></script> <!-- Fonctions pour gérer le scroll -->
+    <script type="text/javascript" src="js/game.js" defer></script> <!-- Fonctions pour mettre en place le système de "jeu" sur la page -->
+
+    <!-- Logo Header -->
+    <link rel="shortcut icon" href="img/profile_picture.png" type="image/x-icon">
+
+    <title>Portfolio - Alexandre Pauly</title>
+</head>
+<body>
+    <!-- Menu -->
+    <div id="burger-container">
+        <button class="burger" onclick="toggleMenu()"></button>
+        <div class="menu">
+            <!-- Eléments de navigation du menu -->
+            <nav class="menu-content">
+                <a href="#page-home" style="animation-delay: 0.2s">Home</a>
+                <a href="#page-about" style="animation-delay: 0.3s">About</a>
+                <a href="#page-projects" style="animation-delay: 0.4s">Projects</a>
+                <a onclick="showPopup()" style="animation-delay: 0.5s">Contact</a>      
+            </nav>
+
+            <!-- Changement de langue -->
+            <div class="language">
+                <img src="img/icon/globe_white.png" alt="">
+                <a>EN</a>
+                <a href="page-fr.html" class="language-active">FR</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Accueil du portfolio -->
+    <section id="page-home" class="page">
+        <!-- Contenu au centre de la page -->
+        <div id="page-home-top">
+            <h4>Alexandre Pauly</h4>
+            <h1 id="typing"></h1>
+        </div>
+        
+        <!-- Contenu en bas de la page -->
+        <div id="page-home-bottom">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis perferendis aperiam iure eaque debitis non consectetur animi ipsam! Quas minus praesentium laborum iusto debitis, quam molestias aliquid culpa neque numquam. Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro, eaque sint. Optio quidem soluta magni asperiores. Repudiandae, exercitationem quos assumenda mollitia accusamus eum voluptatibus suscipit velit tempora, culpa esse atque.</p>
+            <nav class="nav">
+                <h4>Follow me on</h4>
+                <div class="line"></div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a onclick="toggleCursor(this)" class="nav-link"><i class="fa fa-gamepad" aria-hidden="true"></i></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a onclick="showToast('mail_copied')" class="nav-link"><i class="fa fa-envelope"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="https://github.com/AlexandrePauly" target="_blank" class="nav-link"><i class="fa fa-github"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="https://www.linkedin.com/in/pauly-alexandre" target="_blank" class="nav-link"><i class="fa fa-linkedin"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Flèches de navigation sur la page -->
+        <div class="scroll-arrow-container">
+            <button class="scroll-arrow scroll-arrow-up disabled"><i class="fa fa-arrow-up"></i></button>
+            <div></div>
+            <button class="scroll-arrow scroll-arrow-left disabled"><i class="fa fa-arrow-left"></i></button>
+            <div></div>
+            <button class="scroll-arrow scroll-arrow-right disabled"><i class="fa fa-arrow-right"></i></button>
+            <div></div>
+            <button href="#page-about" class="scroll-arrow scroll-arrow-down"><i class="fa fa-arrow-down"></i></button>
+            <div></div>
+        </div>
+    </section>
+
+    <!-- Page A propos du portfolio -->
+    <section id="page-about" class="page">
+        <nav id="page-about-menu">
+            <span class="active" data-index="0"><a class="color"><i class="fa fa-id-card-o"></i> About Me</a></span>
+            <span data-index="1"><a class="color"><i class="fa fa-suitcase"></i> Experience</a></span>
+            <span data-index="2"><a class="color"><i class="fa fa-graduation-cap"></i> Education</a></span>
+            <span data-index="3"><a class="color"><i class="fa fa-cogs"></i> Skills</a></span>
+        </nav>
+
+        <div class="tab-wrapper">
+            <!-- Onglet : About Me -->
+            <div class="tab-container">
+                <div class="tab-content">
+                    <div class="tab-content-about-me">
+                        <div class="about-me-img"></div>
+
+                        <!-- Contenu de l'onglet -->
+                        <aside class="about-me-content">
+                            <h1>About me</h1>
+                            <p>
+                                Salut ! Je m'appelle Alexandre Pauly, actuellement étudiant en 3ème année d'Ingénierie Mathématiques et Informatique à Cy Tech, une école située à Pau. Bien que ma formation académique soit centrée sur la Data Science, j'ai récemment découvert ma passion pour le développement et la programmation.
+                                <br><br>Au cours des derniers mois, j'ai consacré une grande partie de mon temps à créer une variété de projets, allant d'un site web personnel à des applications interactives. Ce parcours autodidacte m'a permis d'acquérir de nouvelles compétences et d'explorer des domaines qui diffèrent de ma formation académique.
+                                <br><br>Mon enthousiasme pour l'informatique remonte à ma jeunesse, où j'ai toujours rêvé de créer mes propres applications et sites web. Aujourd'hui, je réalise enfin ces projets à titre personnel, tout en continuant à développer mes compétences.
+                            </p>
+                            
+                            <!-- Bouton pour télécharger le CV -->
+                            <a class="download-CV" href="pdf/en/CV_Alexandre_Pauly.pdf" target="_blank">
+                                <span>Download CV</span>
+                                <i class="fa fa-cloud-download" aria-hidden="true"></i>
+                            </a>
+                        </aside>
+                    </div>
+
+                    <div class="about-me-details">
+                        <span><p class="bold">Age : </p>&nbsp;25 years old</span>
+                        <span><p class="bold">Status : </p>&nbsp;Work-study student</span>
+                        <span><p class="bold">Nationality : </p>&nbsp;French</span>
+                        <span><p class="bold">Language : </p>&nbsp;French (native), English (B2) and Spanish (B1)</span>
+                        <span><p class="bold">Sport : </p>&nbsp;Power-building and running</span>
+                        <span><p class="bold">Personal Challenges : </p>&nbsp;Complete a half-marathon within the next 12 months and achieve a 400 kg total in powerlifting before the end of the year</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet : Experience -->
+            <div class="tab-container tab-container-experience">
+                <h1 class="title">Work Experience</h1>
+
+                <div class="workeduc-box-container">
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workeduc-box-container">
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet : Education -->
+            <div class="tab-container tab-container-experience">
+                <h1 class="title">Education</h1>
+
+                <div class="workeduc-box-container">
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workeduc-box-container">
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="fa fa-calendar"></i>2020 - 2021</span>
+                            <h3>Web Developer - Company</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis saepe, laboriosam quod dolore est sequi alias voluptate necessitatibus dicta velit aspernatur temporibus illo omnis ut excepturi accusantium adipisci. Velit, quo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet : Skills -->
+            <div class="tab-container tab-container-skills">
+                <!-- <h1 class="title">My Skills</h1> -->
+
+                <div class="skills-box">
+                    <div class="skills-content">
+                        <h3>Front-End</h3>
+                        <div class="content">
+                            <span><i class="fa fa-calendar"></i>HTML</span>
+                            <span><i class="fa fa-calendar"></i>CSS</span>
+                            <span><i class="fa fa-calendar"></i>JS</span>
+                            <span><i class="fa fa-calendar"></i>Angular</span>
+                            <span><i class="fa fa-calendar"></i>React</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-content">
+                        <h3>Back-End</h3>
+                        <div class="content">
+                            <span><i class="fa fa-calendar"></i>Python</span>
+                            <span><i class="fa fa-calendar"></i>Java</span>
+                            <span><i class="fa fa-calendar"></i>PHP</span>
+                            <span><i class="fa fa-calendar"></i>Node</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-content">
+                        <h3>UI/UX Design</h3>
+                        <div class="content">
+                            <span><i class="fa fa-calendar"></i>Figma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flèches de navigation sur la page -->
+        <div class="scroll-arrow-container">
+            <button href="#page-home" class="scroll-arrow scroll-arrow-up"><i class="fa fa-arrow-up"></i></button>
+            <div></div>
+            <button class="scroll-arrow scroll-arrow-left disabled"><i class="fa fa-arrow-left"></i></button>
+            <div></div>
+            <button class="scroll-arrow scroll-arrow-right disabled"><i class="fa fa-arrow-right"></i></button>
+            <div></div>
+            <button href="#page-projects" class="scroll-arrow scroll-arrow-down"><i class="fa fa-arrow-down"></i></button>
+            <div></div>
+        </div>
+    </section>
+
+
+    <!-- Parallax des pages des projets du portfolio -->
+    <div id="page-projects" class="page-projects-container">
+        <!-- Page des projets du portfolio -->
+        <section id="page-project-1" class="page page-project">
+            <h1>Web Development</h1>
+            <div class="page-project-info">
+                <!-- Description globale pour les projets -->
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Porro, tempora numquam odio eos enim rerum necessitatibus quia. Praesentium labore, autem qui maiores aliquid cumque. Nesciunt at cum assumenda unde voluptatum? Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa voluptatum quia aliquid ab vero nostrum at, eum ipsa tempora quo consequuntur est fugit laborum enim alias ipsum unde possimus !</p>
+                
+                <!-- Logos des outils/technos utilisés -->
+                <div class="page-project-info-logo-container">
+                    <img src="img/logo/html5_css_js.png" alt="">
+                </div>
+            </div>
+
+            <!-- Projets réalsiés -->
+            <div class="page-project-detail-container">
+                <!-- Projet -->
+                <div class="card">
+                    <!-- Image du projet -->
+                    <div class="card-background">
+                        <div class="img-project" style="--image-project: url('../img/background/bg1.jpg');">
+                            <a class="project-button">
+                                Overview 
+                                <div class="popup-content-item-icon-action action-external-link-white"></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Détails du projet -->
+                    <div class='card-content'>
+                        <h1>E-commerce website</h1>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>     
+
+                    <!-- Bouton de lien vers le projet -->
+                    <div class="card-action-bottom-bar">
+                        <a href="#">
+                            Link to code 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M5 12l14 0"></path>
+                                <path d="M15 16l4 -4"></path>
+                                <path d="M15 8l4 4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Projet -->
+                <div class="card">
+                    <!-- Image du projet -->
+                    <div class="card-background">
+                        <div class="img-project" style="--image-project: url('../img/background/bg1.jpg');">
+                            <a class="project-button">
+                                Overview 
+                                <div class="popup-content-item-icon-action action-external-link-white"></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Détails du projet -->
+                    <div class="card-content">
+                        <h1>E-commerce website</h1>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>     
+
+                    <!-- Bouton de lien vers le projet -->
+                    <div class="card-action-bottom-bar">
+                        <a href="#">
+                            Link to code 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M5 12l14 0"></path>
+                                <path d="M15 16l4 -4"></path>
+                                <path d="M15 8l4 4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Projet -->
+                <div class="card">
+                    <!-- Image du projet -->
+                    <div class="card-background">
+                        <div class="img-project" style="--image-project: url('../img/background/bg1.jpg');">
+                            <a onclick="goToWebsite('https://github.com/AlexandrePauly')" class="project-button">
+                                Overview 
+                                <div class="popup-content-item-icon-action action-external-link-white"></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Détails du projet -->
+                    <div class="card-content">
+                        <h1>E-commerce website</h1>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>     
+
+                    <!-- Bouton de lien vers le projet -->
+                    <div class="card-action-bottom-bar">
+                        <a href="#">
+                            Link to code 
+                            <svg xmlns="http://www.w3.org/2000/svg" class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M5 12l14 0"></path>
+                                <path d="M15 16l4 -4"></path>
+                                <path d="M15 8l4 4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flèches de navigation sur la page -->
+            <div class="scroll-arrow-container">
+                <button href="#page-about" class="scroll-arrow scroll-arrow-up"><i class="fa fa-arrow-up"></i></button>
+                <div></div>
+                <button class="scroll-arrow scroll-arrow-left disabled"><i class="fa fa-arrow-left"></i></button>
+                <div></div>
+                <button href="#page-project-2" class="scroll-arrow scroll-arrow-right"><i class="fa fa-arrow-right"></i></button>
+                <div></div>
+                <button class="scroll-arrow scroll-arrow-down disabled"><i class="fa fa-arrow-down"></i></button>
+                <div></div>
+            </div>
+        </section>
+
+        <!-- Page des projets du portfolio -->
+        <section id="page-project-2" class="page page-project">
+            <h1>Project 2</h1>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Animi labore eius cum perferendis consectetur culpa laboriosam quam, sed ea nihil, suscipit, quidem est expedita. Nihil enim obcaecati deleniti eaque sed. </p>
+
+            <!-- Flèches de navigation sur la page -->
+            <div class="scroll-arrow-container">
+                <button href="#page-about" class="scroll-arrow scroll-arrow-up"><i class="fa fa-arrow-up"></i></button>
+                <div></div>
+                <button href="#page-project-1" class="scroll-arrow scroll-arrow-left"><i class="fa fa-arrow-left"></i></button>
+                <div></div>
+                <button href="#page-project-3" class="scroll-arrow scroll-arrow-right"><i class="fa fa-arrow-right"></i></button>
+                <div></div>
+                <button class="scroll-arrow scroll-arrow-down disabled"><i class="fa fa-arrow-down"></i></button>
+                <div></div>
+            </div>
+        </section>
+
+        <!-- Page des projets du portfolio -->
+        <section id="page-project-3" class="page page-project">
+            <h1>Project 3</h1>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Animi labore eius cum perferendis consectetur culpa laboriosam quam, sed ea nihil, suscipit, quidem est expedita. Nihil enim obcaecati deleniti eaque sed. </p>
+
+            <!-- Flèches de navigation sur la page -->
+            <div class="scroll-arrow-container">
+                <button href="#page-about" class="scroll-arrow scroll-arrow-up"><i class="fa fa-arrow-up"></i></button>
+                <div></div>
+                <button href="#page-project-2" class="scroll-arrow scroll-arrow-left"><i class="fa fa-arrow-left"></i></button>
+                <div></div>
+                <button class="scroll-arrow scroll-arrow-right disabled"><i class="fa fa-arrow-right"></i></button>
+                <div></div>
+                <button class="scroll-arrow scroll-arrow-down disabled"><i class="fa fa-arrow-down"></i></button>
+                <div></div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- JavaScript - Parallax -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js" integrity="sha512-f8mwTB+Bs8a5c46DEm7HQLcJuHMBaH/UFlcgyetMqqkvTcYg4g5VXsYR71b3qC82lZytjNYvBj2pf0VekA9/FQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js" integrity="sha512-A64Nik4Ql7/W/PJk2RNOmVyC/Chobn5TY08CiKEX50Sdw+33WTOpPJ/63bfWPl0hxiRv1trPs5prKO8CpA7VNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/parallax.js"></script> -->
+
+    <!-- Popup des moyens de contact -->
+    <section id="popup">
+        <div id="popup-container">
+            <!-- Header de la popup -->
+            <div id="popup-header">
+                <h1>Contact</h1>
+                <img src="img/icon/close.svg" class="close" onclick="hidePopup('close')" alt="">
+            </div>
+
+            <!-- Contenu de la popup - Liste des moyens de contact -->
+            <div id="popup-content">
+                <div class="popup-content-item">
+                    <i class="fa fa-phone-square popup-content-item-icon" aria-hidden="true"></i>
+                    <p class="popup-content-item-label">+33 6 49 24 58 34</p>
+                    <div class="popup-content-item-icon-action action-copy tooltip" onclick="showToast('mail_copied')">
+                        <span class="tooltiptext">Copy to clipboard</span>
+                    </div>
+                </div>
+
+                <div class="popup-content-item">
+                    <img class="popup-content-item-img" src="img/icon/mail.png" alt="">
+                    <p class="popup-content-item-label">Mail</p>
+                    <div class="popup-content-item-icon-action action-copy tooltip" onclick="showToast('mail_copied')">
+                        <span class="tooltiptext">Copy to clipboard</span>
+                    </div>
+                </div>
+
+                <div class="popup-content-item">
+                    <i class="fa fa-github popup-content-item-icon" aria-hidden="true"></i>
+                    <p class="popup-content-item-label">Github</p>
+                    <div class="popup-content-item-icon-action action-external-link tooltip" onclick="goToWebsite('https://github.com/AlexandrePauly')">
+                        <span class="tooltiptext">Visit website</span>
+                    </div>
+                </div>
+
+                <div class="popup-content-item">
+                    <i class="fa fa-linkedin-square popup-content-item-icon" aria-hidden="true"></i>
+                    <p class="popup-content-item-label">Linkedin</p>
+                    <div class="popup-content-item-icon-action action-external-link tooltip" onclick="goToWebsite('https://www.linkedin.com/in/pauly-alexandre')">
+                        <span class="tooltiptext">Visit website</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Notifications de messages -->
+    <section id="toast">
+        <div id="toast-content">
+            <div id="toast-content-icon-container">
+                <i class="fa" aria-hidden="true"></i>
+            </div>
+            <div id="toast-content-message">
+                <h1 id="toast-title"></h1>
+                <p id="toast-label"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curseur -->
+    <div class="cursor-tracker">
+        <svg
+            version="1.1"
+            id="Layer_1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            x="0px"
+            y="0px"
+            viewBox="0 0 512 512"
+            style="enable-background: new 0 0 512 512"
+            xml:space="preserve"
+        >
+            <path
+                style="fill: #ff5023"
+                d="M68.929,323.786C93.366,403.921,167.869,462.222,256,462.222s162.634-58.301,187.071-138.436H68.929z
+"
+            />
+            <path
+                style="fill: #bf3c1a"
+                d="M256,320c0,0,0,42.667,0,142.222c88.131,0,162.634-58.301,187.071-138.436L256,320z"
+            />
+            <rect
+                x="184.889"
+                y="248.889"
+                style="fill: #1e2e3b"
+                width="142.222"
+                height="56.889"
+            />
+            <path
+                style="fill: #ff5023"
+                d="M298.667,92.444c0-23.565-19.102-42.667-42.667-42.667c-23.565,0-42.667,19.102-42.667,42.667
+c0,15.791,8.585,29.567,21.333,36.945v34.166h42.667V129.39C290.082,122.011,298.667,108.235,298.667,92.444z"
+            />
+            <path
+                style="fill: #bf3c1a"
+                d="M256,49.778v113.778h21.333V129.39c12.749-7.378,21.333-21.154,21.333-36.945
+C298.667,68.88,279.565,49.778,256,49.778z"
+            />
+            <path
+                style="fill: #bfe4f8"
+                d="M426.667,312.889H384c0-70.579-57.421-128-128-128s-128,57.421-128,128H85.333
+c0-94.107,76.56-170.667,170.667-170.667S426.667,218.782,426.667,312.889z"
+            />
+            <path
+                style="fill: #93c7ef"
+                d="M256,142.222v42.667c70.579,0,128,57.421,128,128h42.667
+C426.667,218.782,350.107,142.222,256,142.222z"
+            />
+            <rect
+                x="85.333"
+                y="376.889"
+                style="fill: #1e2e3b"
+                width="341.333"
+                height="42.667"
+            />
+            <path
+                style="fill: #93c7ef"
+                d="M512,334.222c0,23.563,0,56.889,0,56.889H0c0,0,0-33.326,0-56.889l0,0
+c0-23.563,19.102-42.667,42.667-42.667h426.667C492.898,291.556,512,310.659,512,334.222L512,334.222z"
+            />
+            <g>
+                <circle style="fill: #ffda44" cx="64" cy="341.333" r="21.333" />
+                <circle style="fill: #ffda44" cx="160" cy="341.333" r="21.333" />
+            </g>
+            <path
+                style="fill: #5a8bb0"
+                d="M469.333,291.556H256v99.556h256c0,0,0-33.326,0-56.889C512,310.659,492.898,291.556,469.333,291.556
+z"
+            />
+            <circle style="fill: #ffda44" cx="256" cy="341.333" r="21.333" />
+            <g>
+                <path
+                    style="fill: #ff9811"
+                    d="M256,320c11.782,0,21.333,9.552,21.333,21.333s-9.552,21.333-21.333,21.333"
+                />
+                <circle style="fill: #ff9811" cx="352" cy="341.333" r="21.333" />
+                <circle style="fill: #ff9811" cx="448" cy="341.333" r="21.333" />
+            </g>
+        </svg>
+    </div>
+</body>
+</html>
+
+<!-- TODO -->
+<!-- 
+    - Reponsive
+    - CV update
+    - French version
+-->

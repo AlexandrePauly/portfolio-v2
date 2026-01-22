@@ -1,0 +1,630 @@
+/* @import url(https://fonts.googleapis.com/css?family=Source+Sans+Pro); */
+/* font-family: 'Source Sans Pro', sans-serif; */
+
+/* Variables de styles du portfolio */
+:root{
+  /* Couleurs */
+  --black: black;
+  --white: white;
+
+  --main-bg-color: #07030a;
+  --second-bg-color: white;
+  --third-bg-color: #282828;
+  --main-font-color: black;
+  --second-font-color: white;
+  
+  --toast-echec-bg: #FEE2DF;
+  --toast-error-color: #F23E36;
+  --toast-info-bg: #C2E7F9;
+  --toast-info-color: #376FBC;
+  --toast-success-bg: #B9DFC6;
+  --toast-success-color: #0CAB57;
+  --toast-warning-bg: #FFE4C7;
+  --toast-warning-color: #FBA31A;
+  --toast-typo-color: black;
+
+  /* Typographies */
+  --main-typo: 'Poppins', sans-serif;
+  --toast-typo: 'Barlow', sans-serif;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--main-typo);
+  transition: all 0.2s;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-y: scroll;
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+
+body{
+  overflow-y: visible;
+  position: relative;
+  height: unset;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  height: 100vh;
+  width: 100vw;
+  padding: 40px;
+}
+
+/* -- Home page -- */
+
+#page-home {
+  background: url('../img/background/bg1.jpg') no-repeat center/cover;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+#page-home-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 20px
+}
+
+#page-home-top h1, #page-home-top h4 {
+  color: white;
+  text-transform: uppercase;
+}
+
+#page-home-top h1 {
+  font-size: 3.5em;
+  letter-spacing: 20px;
+}
+
+#page-home-top h4 {
+    font-size: 1.2em;
+    letter-spacing: 10px;
+}
+
+#typing {
+  border-right: 2px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Transition d'apparition du bas de la page d'accueil */
+#page-home-bottom {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#page-home-bottom.show {
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+
+#page-home-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+    width: 50%;
+}
+
+/* Follow me menu */
+.nav {
+  /* max-width: min-content; */
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: white;
+}
+.nav:hover {
+  pointer-events: auto;
+}
+.nav h4 {
+  font-size: 20px;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 20px 0;
+}
+.line {
+  width: 10vw;
+  height: 3px;
+  background-color: white;
+  margin-left: 40px;
+  margin-right: auto;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition: transform 0.5s;
+}
+.nav:hover .line {
+  transform: scaleX(1);
+}
+.nav-list {
+  display: flex;
+  list-style: none;
+}
+.nav-item {
+  margin-inline: 30px;
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+  cursor: pointer;
+}
+.nav-item:nth-child(odd) {
+  transform: translateY(5rem);
+}
+.nav-item:nth-child(even) {
+  transform: translateY(-5rem);
+}
+.nav:hover .nav-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 30px;
+}
+.nav-link i {
+  transition: color 0.5s;
+}
+.nav-link:hover i.fa-gamepad {
+  color: #ba79bf;
+}
+.nav-link:hover i.fa-envelope {
+  color: #dd4b39;
+}
+.nav-link:hover i.fa-github {
+  color: black;
+}
+.nav-link:hover i.fa-linkedin{
+  color: #0e76a8;
+}
+
+/* -- About page -- */
+
+#page-about {
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+}
+
+#page-about-menu{
+  display: flex;
+  justify-content: center;
+  width: 80%;
+  /* margin: 15vh 0 0 0; */
+}
+
+#page-about-menu span {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  position: relative;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+#page-about-menu span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+#page-about-menu span:hover::after,
+#page-about-menu span.active::after {
+  border-color: black;
+}
+
+#page-about-menu a{
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#page-about-menu i {
+  margin-right: 5px;
+}
+
+.tab-wrapper {
+  display: flex;
+  transition: transform 0.6s ease;
+  width: 100vw;
+  height: 100%;
+}
+
+.tab-container {
+  flex: 0 0 calc(100% - 80px);
+  margin: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.tab-content {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab-content-about-me {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 40px;
+}
+
+.tab-content-about-me .about-me-img {
+  flex: 1 1 50%;
+  height: 100%;
+  background: url("../img/back_picture.jpg") no-repeat 100% 80%/cover;
+  border-radius: 8px;
+  box-shadow: 0 0.7em 1.5em -0.5em black;
+}
+
+.tab-content-about-me aside.about-me-content {
+  flex: 1 1 60%;
+  display: flex;
+  flex-direction: column;
+  margin: 5vh 0;
+}
+
+.tab-content-about-me aside.about-me-content h1 {
+  font-weight: normal;
+  margin-bottom: 5vh;
+}
+
+.tab-content-about-me aside.about-me-content p {
+  text-align: justify;
+  margin-bottom: 3vh;
+}
+
+/* Bouton pour télécharger le CV */
+.download-CV {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1.9vh;
+  color: white;
+  background: linear-gradient(0deg, #263246 0%, #4f6da0 100%);
+  border: none;
+  box-shadow: 0 0.7em 1.5em -0.5em #263246;
+  letter-spacing: 0.1vh;
+  border-radius: 0.44vh;
+  width: max-content;
+  padding: 10px 20px;
+  transition: all 0.5s;
+  text-decoration: none;
+}
+  
+.download-CV i{
+  font-size: 3vh;
+  margin-left: 0.4vw;
+}
+  
+.download-CV:hover{
+  opacity: 0.9;
+}
+
+.download-CV:active{
+  transform: scale(1.05);
+}
+
+.cssbuttons-io-button:active{
+  box-shadow: var(--boxShadowAbout);
+}
+
+.about-me-details {
+  width: calc(100% - 6vw);
+  height: 100%;
+  padding: 20px 6vw 20px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px 30px;
+  
+}
+
+.about-me-details span {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.bold {
+  font-weight: bolder;
+}
+
+/* About page - Onglet Experience & Education */
+.tab-container-experience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 10px;
+}
+
+.title {
+  flex: 0 0 100%;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.workeduc-box-container {
+  width: 50%;
+  flex: 1;
+  padding: 20px;
+}
+
+.workeduc-box {
+  border-left: 1px solid var(--main-bg-color);
+}
+
+.workeduc-box .workeduc-content {
+  position: relative;
+  padding-left: 1.6rem;
+  padding-bottom: 1.2rem;
+}
+
+.workeduc-box .workeduc-content:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.65rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--main-bg-color);
+  border-radius: 50%;
+}
+
+.workeduc-content .year {
+  color: var(--main-bg-color);
+}
+
+.workeduc-content .year i {
+  margin-right: .4rem;
+}
+
+/* About page - Onglet Skills */
+.skills-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.skills-content {
+  flex: 1 1 20rem;
+}
+
+.skills-content h3 {
+  font-size: 1.3rem;
+  line-height: 1;
+  margin-bottom: .6rem;
+}
+
+.skills-content .content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+.skills-content .content span {
+  display: inline-flex;
+  flex-direction: columns;
+  justify-content: center;
+  align-items: center;
+  width: 6rem;
+  height: 4rem;
+  border: 2px solid blue;
+  border-radius: .3rem;
+  font-weight: 600;
+  transition: .3 ease;
+}
+
+.skills-content .content span:hover {
+  box-shadow: 0 0 .6rem rgba(0, 0, 0, 0.2);
+}
+
+.skills-content .content span i {
+  font-size: 3rem;
+  color: blue;
+}
+
+/* -- Projects page -- */
+
+#page-projects {
+  /* height: 100%; */
+}
+
+.page-projects-container {
+  width: 300%;
+  height: 100vh;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.page-project {
+  padding: 20px;
+  width: 100vw;
+  display: flex;
+  justify-content: start;
+}
+
+.page-project h1 {
+  font-size: 40px;
+  text-transform: capitalize;
+}
+
+.page-project-info {
+  display: grid;
+  grid-template-columns: repeat(2, 50%);
+}
+
+.page-project-info > * {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-project-info p {
+  margin: 0 80px;
+}
+
+.page-project-info-logo-container img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.page-project-detail-container {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.card-content {
+  padding: 1.2rem 0.8rem;
+  flex-grow: 1;
+}
+
+.card {
+  border: 1px solid rgb(137, 137, 137);
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 0.7em 1em -0.5em black;
+  background-color: white;
+  cursor: pointer;
+  width: 400px;
+  padding: 0.75rem;
+  height: 100%;
+  transition: all 0.2s ease-in-out;
+}
+
+.card-content > h1 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.card-content > p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.card-background {
+  height: 100%;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card:hover .card-background {
+  height: 50%;
+}
+
+.card-background .img-project{
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.card-background .img-project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--image-project) no-repeat center/cover;
+  -webkit-filter: blur(0);
+  filter: blur(0);
+  z-index: 0;
+  box-shadow: 0 0.7em 1em -0.5em black;
+}
+
+.card-background .img-project:hover::before {
+  filter: blur(4px);
+  transform: scale(1.03);
+}
+
+/* Bouton pour accéder aux informations détaillées du projet - Affichage d'une popup */
+.project-button {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  text-decoration: none;
+  font-size: 2.2vh;
+  font-weight: bold;
+  visibility: hidden;
+  opacity: 0;
+  background-color: transparent;
+  transition: visibility 0.5s, opacity 0.5s, background-color 0.5s linear;
+  z-index: -1;
+  cursor: pointer;
+  color: white;
+}
+
+.img-project:hover .project-button {
+  visibility: visible;
+  opacity: 1;
+  z-index: 1;
+}
+
+.card:hover .card-action-bottom-bar a {
+  opacity: 1;
+}
+
+.card-action-bottom-bar {
+  display: flex;
+  font-size: 1.125rem;
+  height: 2.5rem;
+  width: 100%;
+}
+
+.card-action-bottom-bar a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 800;
+  opacity: 0;
+  padding: 0 1.5rem;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+}
